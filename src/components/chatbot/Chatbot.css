@@ -1,0 +1,606 @@
+/* =========================================
+   ALPROCOIN CHATBOT - NAVY AND ORANGE THEME
+   ========================================= */
+
+.haryvion-chatbot {
+    position: fixed;
+    right: 24px;
+    bottom: 96px;
+    z-index: 9999;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #172033;
+}
+
+/* =========================================
+   CHAT LAUNCHER
+   ========================================= */
+
+.hary-chat-launcher {
+    position: relative;
+    width: 62px;
+    height: 62px;
+    border: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #013952, #FE7E02);
+    color: #fff;
+    box-shadow: 0 12px 32px rgba(254, 126, 2, 0.34);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.hary-chat-launcher:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px rgba(254, 126, 2, 0.42);
+}
+
+.hary-chat-launcher.is-open {
+    background: #013952;
+}
+
+.hary-chat-launcher-pulse {
+    position: absolute;
+    inset: -5px;
+    border: 2px solid rgba(254, 126, 2, 0.35);
+    border-radius: 50%;
+    animation: hary-pulse 2s infinite;
+    pointer-events: none;
+}
+
+@keyframes hary-pulse {
+    0% {
+        transform: scale(0.9);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1.35);
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   CHAT PANEL
+   ========================================= */
+
+.hary-chat-panel {
+    position: absolute;
+    right: 0;
+    bottom: 78px;
+    width: min(405px, calc(100vw - 32px));
+    height: min(650px, calc(100vh - 125px));
+    min-height: 430px;
+    background: #fff;
+    border: 1px solid #e5eaf3;
+    border-radius: 20px;
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.22);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: hary-chat-in 0.22s ease-out;
+}
+
+@keyframes hary-chat-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+.hary-chat-header {
+    min-height: 76px;
+    padding: 14px 15px;
+    background: linear-gradient(115deg, #013952, #013952, #025276);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hary-chat-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.hary-chat-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.17);
+    display: grid;
+    place-items: center;
+}
+
+.hary-chat-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.hary-chat-status {
+    margin: 4px 0 0;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.82);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hary-chat-status span {
+    width: 7px;
+    height: 7px;
+    background: #FDBA74;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.hary-chat-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.hary-chat-actions button {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.hary-chat-actions button:hover {
+    background: rgba(255, 255, 255, 0.23);
+}
+
+/* =========================================
+   MESSAGES
+   ========================================= */
+
+.hary-chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 13px 18px;
+    background: #f7faf8;
+    scroll-behavior: smooth;
+}
+
+.hary-chat-messages::-webkit-scrollbar {
+    width: 5px;
+}
+
+.hary-chat-messages::-webkit-scrollbar-thumb {
+    background: #FED7AA;
+    border-radius: 10px;
+}
+
+.hary-chat-date {
+    text-align: center;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #9aa4b5;
+    margin: 1px 0 17px;
+}
+
+.hary-chat-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin: 0 0 14px;
+}
+
+.hary-chat-row.is-user {
+    justify-content: flex-end;
+}
+
+.hary-message-avatar {
+    flex: 0 0 27px;
+    width: 27px;
+    height: 27px;
+    border-radius: 9px;
+    background: #FFF7ED;
+    color: #013952;
+    display: grid;
+    place-items: center;
+    margin-top: 2px;
+}
+
+.hary-message-content {
+    max-width: 90%;
+    min-width: 0;
+}
+
+.hary-chat-bubble {
+    padding: 11px 13px;
+    border-radius: 4px 14px 14px 14px;
+    background: #fff;
+    border: 1px solid #e8edf5;
+    color: #344054;
+    font-size: 12px;
+    line-height: 1.6;
+    box-shadow: 0 2px 7px rgba(15, 23, 42, 0.035);
+    white-space: pre-line;
+}
+
+.is-user .hary-chat-bubble {
+    background: #013952;
+    color: white;
+    border-color: #013952;
+    border-radius: 14px 4px 14px 14px;
+}
+
+/* =========================================
+   CATEGORY OPTIONS
+   ========================================= */
+
+.hary-chat-options {
+    display: grid;
+    gap: 7px;
+    margin-top: 9px;
+}
+
+.hary-chat-options button,
+.hary-chat-contact-link {
+    width: 100%;
+    min-height: 37px;
+    text-align: left;
+    padding: 7px 9px;
+    border: 1px solid #dfe6f2;
+    border-radius: 10px;
+    background: #fff;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.hary-chat-options button:hover,
+.hary-chat-product:hover {
+    border-color: #FDBA74;
+    background: #FFF7ED;
+}
+
+.hary-chat-options button>span:first-child {
+    width: 21px;
+    height: 21px;
+    flex: 0 0 21px;
+    border-radius: 7px;
+    background: #FFF7ED;
+    color: #013952;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.hary-chat-contact-link {
+    justify-content: center;
+    background: #FFF7ED;
+    color: #013952;
+    border-color: #FED7AA;
+    margin-top: 8px;
+}
+
+.hary-chat-contact-link span {
+    width: auto !important;
+    height: auto !important;
+    background: none !important;
+    color: inherit !important;
+    display: inline !important;
+}
+
+/* =========================================
+   PRODUCTS
+   ========================================= */
+
+.hary-chat-products {
+    display: grid;
+    gap: 8px;
+    margin-top: 9px;
+}
+
+.hary-chat-product {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    padding: 10px 11px;
+    border: 1px solid #e0e7f0;
+    border-radius: 12px;
+    background: white;
+    text-align: left;
+    color: #344054;
+    cursor: pointer;
+}
+
+.hary-chat-product-category {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #013952;
+    font-weight: 800;
+}
+
+.hary-chat-product strong {
+    font-size: 11px;
+    color: #172033;
+}
+
+.hary-chat-product-description {
+    font-size: 10px;
+    line-height: 1.45;
+    color: #667085;
+}
+
+.hary-chat-product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 3px;
+}
+
+.hary-chat-product-bottom b {
+    font-size: 11px;
+    color: #013952;
+}
+
+.hary-chat-product-bottom em {
+    font-size: 9px;
+    font-style: normal;
+    font-weight: 700;
+    color: #FE7E02;
+}
+
+/* =========================================
+   INPUT AREA
+   ========================================= */
+
+.hary-chat-input-area {
+    padding: 11px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border-top: 1px solid #edf0f5;
+}
+
+.hary-chat-input-area input {
+    flex: 1;
+    min-width: 0;
+    height: 41px;
+    border: 1px solid #e1e7f0;
+    border-radius: 11px;
+    padding: 0 12px !important;
+    font: inherit;
+    font-size: 12px !important;
+    color: #172033;
+    outline: none;
+    background: #f9fafc;
+}
+
+.hary-chat-input-area input:focus {
+    border-color: #FE7E02;
+    box-shadow: 0 0 0 3px rgba(254, 126, 2, 0.1);
+}
+
+.hary-chat-input-area input::placeholder {
+    color: #9aa4b2;
+}
+
+.hary-chat-input-area button {
+    width: 41px;
+    height: 41px;
+    flex: 0 0 41px;
+    border: 0;
+    border-radius: 11px;
+    background: #FE7E02;
+    color: white;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.hary-chat-input-area button:hover {
+    background: #013952;
+}
+
+.hary-chat-input-area button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.hary-chat-footer {
+    text-align: center;
+    padding: 7px 8px 9px;
+    font-size: 9px;
+    color: #98a2b3;
+    background: #fff;
+    letter-spacing: 0.1px;
+}
+
+/* =========================================
+   TYPING ANIMATION
+   ========================================= */
+
+.hary-typing {
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 4px 14px 14px 14px;
+    background: #fff;
+    border: 1px solid #e8edf5;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.hary-typing i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #FE7E02;
+    animation: hary-dot 1s infinite;
+}
+
+.hary-typing i:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.hary-typing i:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes hary-dot {
+
+    0%,
+    60%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+
+    30% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   EMPTY STATE
+   ========================================= */
+
+.hary-chat-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    margin: 70px 12px;
+    text-align: center;
+    color: #667085;
+    font-size: 12px;
+}
+
+.hary-chat-empty p {
+    margin: 0;
+    font-weight: 700;
+    color: #344054;
+}
+
+.hary-chat-empty span {
+    font-size: 11px;
+    color: #98a2b3;
+}
+
+.hary-chat-empty button {
+    margin-top: 10px;
+    border: 0;
+    border-radius: 8px;
+    background: #FE7E02;
+    color: white;
+    padding: 9px 13px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.hary-chat-empty button:hover {
+    background: #013952;
+}
+
+/* =========================================
+   FOLLOW-UP BUTTONS
+   ========================================= */
+
+.hary-chat-followups {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 7px;
+}
+
+.hary-chat-followups button {
+    border: 1px solid #FED7AA;
+    border-radius: 999px;
+    background: #fff;
+    color: #013952;
+    padding: 6px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.hary-chat-followups button:hover {
+    background: #FFF7ED;
+    border-color: #FDBA74;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+   ========================================= */
+
+@media (max-width: 480px) {
+    .haryvion-chatbot {
+        right: 16px;
+        bottom: 88px;
+    }
+
+    .hary-chat-launcher {
+        width: 56px;
+        height: 56px;
+    }
+
+    .hary-chat-panel {
+        right: -4px;
+        bottom: 70px;
+        width: calc(100vw - 24px);
+        height: min(620px, calc(100dvh - 105px));
+        min-height: 390px;
+        border-radius: 17px;
+    }
+
+    .hary-chat-header {
+        min-height: 70px;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hary-chat-launcher-pulse,
+    .hary-chat-panel,
+    .hary-typing i {
+        animation: none;
+    }
+
+    .hary-chat-launcher,
+    .hary-chat-input-area button {
+        transition: none;
+    }
+}
